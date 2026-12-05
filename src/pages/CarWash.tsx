@@ -228,7 +228,7 @@ const CERAMIC_TIERS: CeramicTier[] = [
   {
     name: "Ceramic Coating",
     duration: "1 year",
-    price: "From J$45,000",
+    price: "From J$55,000",
     priceNote: "cars · SUVs more · book online, 30% deposit",
     blurb: "Serious protection for daily drivers — a true single-layer ceramic coating.",
     points: ["Clay-bar decontamination", "Machine prep + IPA wipe-down", "Single-layer ceramic coating", "UV resistance · ~4 hours"],
@@ -238,7 +238,7 @@ const CERAMIC_TIERS: CeramicTier[] = [
   },
   {
     name: "Ceramic Coating Pro",
-    duration: "2–3 years",
+    duration: "3 years",
     price: "From J$85,000",
     priceNote: "cars · SUVs more · book online, 30% deposit",
     blurb: "Our flagship: true 9H-rated, two-layer ceramic. Warrantied.",
