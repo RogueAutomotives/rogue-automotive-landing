@@ -16,7 +16,7 @@ import { getCoatingServices } from "@/lib/api";
 const OFFER = "ceramic-coating-offer";
 // Shown if the live catalog can't be reached.
 const FALLBACK = [
-  { name: "Ceramic Coating (1 Year)", basePrice: 55000 },
+  { name: "Ceramic Coating (1 Year)", basePrice: 60000 },
   { name: "Ceramic Coating Pro (3 Years)", basePrice: 100000 },
 ];
 

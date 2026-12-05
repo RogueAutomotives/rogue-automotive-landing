@@ -23,3 +23,13 @@ export const COATING_COMBO_PATH = "/offers/coating-combo";
 export function isCoatingComboLive(): boolean {
   return jamaicaToday() <= COATING_COMBO_UNTIL;
 }
+
+/** Last day of the December coating specials (mirrors the API's AvailableUntil). */
+export const DECEMBER_COATING_UNTIL = "2026-12-31";
+
+export const DECEMBER_COATING_PATH = "/offers/december-coating";
+
+/** True through the last day of the December specials (Jamaica date). */
+export function isDecemberCoatingLive(): boolean {
+  return jamaicaToday() <= DECEMBER_COATING_UNTIL;
+}

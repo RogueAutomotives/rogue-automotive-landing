@@ -228,7 +228,7 @@ const CERAMIC_TIERS: CeramicTier[] = [
   {
     name: "Ceramic Coating",
     duration: "1 year",
-    price: "From J$55,000",
+    price: "From J$60,000",
     priceNote: "cars · SUVs more · book online, 30% deposit",
     blurb: "Serious protection for daily drivers — a true single-layer ceramic coating.",
     points: ["Clay-bar decontamination", "Machine prep + IPA wipe-down", "Single-layer ceramic coating", "UV resistance · ~4 hours"],
