@@ -239,7 +239,7 @@ const CERAMIC_TIERS: CeramicTier[] = [
   {
     name: "Ceramic Coating Pro",
     duration: "3 years",
-    price: "From J$85,000",
+    price: "From J$100,000",
     priceNote: "cars · SUVs more · book online, 30% deposit",
     blurb: "Our flagship: true 9H-rated, two-layer ceramic. Warrantied.",
     points: ["Clay-bar decontamination", "Paint-correction prep", "Two-layer 9H ceramic", "Warrantied · ~6 hours"],
