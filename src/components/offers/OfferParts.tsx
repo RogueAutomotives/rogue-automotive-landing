@@ -13,7 +13,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { CONTACT } from "@/lib/links";
-import { COATING_COMBO_PATH, isCoatingComboLive } from "@/lib/promos";
+import { COATING_COMBO_PATH, DECEMBER_COATING_PATH, isCoatingComboLive, isDecemberCoatingLive } from "@/lib/promos";
 
 export const OfferHeader = () => (
   <header className="absolute top-0 inset-x-0 z-20">
@@ -37,7 +37,21 @@ export const OfferHeader = () => (
  * keeps them one tap from the Combo. Hides itself after the offer ends.
  */
 export const ComboBar = () => {
-  if (!isCoatingComboLive()) return null;
+  if (!isCoatingComboLive()) {
+    if (!isDecemberCoatingLive()) return null;
+    return (
+      <Link
+        to={DECEMBER_COATING_PATH}
+        className="relative z-30 flex items-center justify-center gap-2 bg-rogue-red hover:bg-rogue-red/90 px-4 py-2.5 text-center text-sm text-white transition-colors"
+      >
+        <span className="leading-snug">
+          <strong className="font-montserrat font-semibold">December special</strong> · ceramic coating, one price for
+          any size · from J$60,000
+        </span>
+        <ArrowRight className="h-4 w-4 flex-shrink-0" />
+      </Link>
+    );
+  }
   return (
     <Link
       to={COATING_COMBO_PATH}

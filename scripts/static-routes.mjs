@@ -9,6 +9,7 @@ const AD_ROUTES = [
   "offers/ceramic-sealant",
   "offers/ceramic-coating",
   "offers/coating-combo",
+  "offers/december-coating",
   "parts",
   "parts/list",
   "car-rentals",

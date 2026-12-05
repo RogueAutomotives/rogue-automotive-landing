@@ -129,3 +129,22 @@ export async function getCoatingCombo(): Promise<ComboService | null> {
     ? { id: combo.id, name: combo.name, basePrice: combo.basePrice, availableUntil: combo.availableUntil ?? null }
     : null;
 }
+
+export interface DecemberSpecials {
+  oneYear: ComboService | null;
+  threeYear: ComboService | null;
+}
+
+/**
+ * The two "December Special" coating services (one price for any vehicle
+ * size). Each is null when the catalog doesn't list it (the API hides them
+ * after their availableUntil date).
+ */
+export async function getDecemberSpecials(): Promise<DecemberSpecials> {
+  const items = await getJson<(DetailingServiceListItem & { availableUntil?: string | null })[]>("/detailingservices");
+  const pick = (re: RegExp): ComboService | null => {
+    const s = items.find((x) => x.isActive && re.test(x.name.trim()));
+    return s ? { id: s.id, name: s.name, basePrice: s.basePrice, availableUntil: s.availableUntil ?? null } : null;
+  };
+  return { oneYear: pick(/^december special: 1-year/i), threeYear: pick(/^december special: 3-year/i) };
+}
