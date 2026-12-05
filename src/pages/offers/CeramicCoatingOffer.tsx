@@ -16,7 +16,7 @@ import { getCoatingServices } from "@/lib/api";
 const OFFER = "ceramic-coating-offer";
 // Shown if the live catalog can't be reached.
 const FALLBACK = [
-  { name: "Ceramic Coating (1 Year)", basePrice: 55000 },
+  { name: "Ceramic Coating (1 Year)", basePrice: 60000 },
   { name: "Ceramic Coating Pro (3 Years)", basePrice: 100000 },
 ];
 
@@ -40,7 +40,7 @@ const CeramicCoatingOffer = () => {
         <title>Book a ceramic coating | Rogue Automotive</title>
         <meta
           name="description"
-          content="Book a ceramic coating online at Rogue Automotive, Kingston. Fixed prices by vehicle size, 30% deposit to hold your day."
+          content="Book a ceramic coating online at Rogue Automotive, Kingston. December: one price for any vehicle size, 30% deposit to hold your day."
         />
       </Helmet>
 
@@ -48,7 +48,7 @@ const CeramicCoatingOffer = () => {
       <OfferHero
         eyebrow="Ceramic coating"
         title="A real ceramic coating. Book it online."
-        subtitle="Protection for 1 to 3 years. Fixed prices by vehicle size. Pick your day and pay a 30% deposit to hold it."
+        subtitle="Protection for 1 to 3 years. December only: one price for any car, SUV, pickup or van. Pick your day and pay a 30% deposit to hold it."
         video="/offer-media/coating-hero.mp4"
         poster="/offer-media/coating-hero.jpg"
         cta={{ label: "Book my coating", href: bookHref("hero"), onClick: onBook }}
@@ -59,8 +59,8 @@ const CeramicCoatingOffer = () => {
         <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-montserrat font-bold text-rogue-charcoal mb-2">Pick your protection</h2>
           <p className="text-rogue-slate mb-8 leading-relaxed">
-            Every coating starts with a wash, clay bar, machine polish and panel wipe, then the coating. Prices below are
-            for cars. SUVs, pickups and vans cost more, and you see your exact price when you pick your vehicle.
+            Every coating starts with a wash, clay bar, machine polish and panel wipe, then the coating. All December,
+            one price for any car, SUV, pickup or van.
           </p>
           <div className="grid sm:grid-cols-3 gap-4">
             <div className="rounded-2xl border border-slate-200 p-5">
