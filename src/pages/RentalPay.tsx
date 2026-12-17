@@ -25,7 +25,7 @@ import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import RentalStripeForm from "@/components/RentalStripeForm";
 import { whatsappUrl } from "@/lib/links";
-import { findRental } from "@/lib/rentalFleet";
+import { findAnyRental } from "@/lib/rentalFleet";
 import {
   createRentalPayment,
   formatJmd,
@@ -97,7 +97,7 @@ const RentalPay = () => {
       .finally(() => setLoading(false));
   }, [token]);
 
-  const carContent = useMemo(() => (page ? findRental(page.carSlug) : undefined), [page]);
+  const carContent = useMemo(() => (page ? findAnyRental(page.carSlug) : undefined), [page]);
   const heroImage = carContent?.images[0];
 
   const canPayDeposit = page?.paymentState === "Unpaid";
