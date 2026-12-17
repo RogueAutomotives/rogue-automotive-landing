@@ -24,9 +24,11 @@ export interface RentalCar {
   specs: { label: string; value: string }[];
   /** public/ paths; first entry is the hero. Empty = fallback tile. */
   images: string[];
+  /** false = no longer rentable: hidden from the grid and its page redirects. Kept so old pay links still render. */
+  available?: boolean;
 }
 
-export const FLEET: RentalCar[] = [
+const ALL_CARS: RentalCar[] = [
   {
     slug: "honda-accord",
     name: "Honda Accord",
@@ -54,6 +56,7 @@ export const FLEET: RentalCar[] = [
   },
   {
     slug: "honda-fit-shuttle",
+    available: false, // no longer available (Demar, 2026-12-17)
     name: "Honda Fit Shuttle",
     type: "Hybrid wagon",
     pricePerDay: 10000,
@@ -79,7 +82,15 @@ export const FLEET: RentalCar[] = [
   },
 ];
 
+/** Cars currently offered: the /car-rentals grid and per-car pages. */
+export const FLEET: RentalCar[] = ALL_CARS.filter((c) => c.available !== false);
+
+/** A rentable car's content, for its page. */
 export const findRental = (slug: string | undefined) =>
   FLEET.find((c) => c.slug === slug);
+
+/** Any car's content, including retired ones: for pay links of bookings already made. */
+export const findAnyRental = (slug: string | undefined) =>
+  ALL_CARS.find((c) => c.slug === slug);
 
 export const formatJmd = (n: number) => `J$${n.toLocaleString()}`;
