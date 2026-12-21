@@ -64,6 +64,7 @@ export interface PartsSession {
   name: string;
   plate: string;
   phone: string;
+  email?: string | null;
   accessKey: string;
   pledge?: PledgeLine[] | null;
   pledgedAt?: string | null;
@@ -145,11 +146,11 @@ async function call<T>(path: string, init: RequestInit = {}, key?: string): Prom
 
 export const getPartsCatalog = () => call<PartsCatalog>("/parts/catalog");
 export const getPartsDemand = () => call<PartsDemand>("/parts/demand");
-export const joinParts = (b: { name: string; plate: string; phone: string }) =>
+export const joinParts = (b: { name: string; plate: string; phone: string; email: string }) =>
   call<PartsSession>("/parts/members", { method: "POST", body: JSON.stringify(b) });
 export const getPartsSession = (key: string) => call<PartsSession>("/parts/me", {}, key);
-export const savePledge = (key: string, lines: PledgeLine[]) =>
-  call<PartsSession>("/parts/me/pledge", { method: "PUT", body: JSON.stringify({ lines }) }, key);
+export const savePledge = (key: string, lines: PledgeLine[], email?: string) =>
+  call<PartsSession>("/parts/me/pledge", { method: "PUT", body: JSON.stringify({ lines, email: email || undefined }) }, key);
 export const withdrawPledge = (key: string) => call<PartsSession>("/parts/me/pledge", { method: "DELETE" }, key);
 export const getPartsInvoice = (number: string, token: string) =>
   call<PartsInvoice>(`/parts/invoices/${encodeURIComponent(number)}?k=${encodeURIComponent(token)}`);
@@ -217,6 +218,14 @@ export function closesLabel(c: PartsContainer) {
 export const posterFor = (video: string) => video.replace(/\.mp4$/i, ".jpg");
 
 // ── Jamaican formats (the API re-checks; this is fast feedback) ──
+
+export const EMAIL_HINT = "Enter a valid email address. We send your receipt there.";
+
+/** Same shape the API accepts (PartsPolicy.NormalizeEmail). */
+export function isEmail(raw: string): boolean {
+  const e = raw.trim().toLowerCase();
+  return e.length >= 6 && e.length <= 256 && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e);
+}
 
 export function normalizeJmPhone(raw: string): string | null {
   const d = raw.replace(/\D/g, "");

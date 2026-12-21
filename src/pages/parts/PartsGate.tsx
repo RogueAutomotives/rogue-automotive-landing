@@ -16,6 +16,8 @@ import {
   joinParts,
   loadSession,
   normalizeJmPhone,
+  isEmail,
+  EMAIL_HINT,
   normalizeJmPlate,
   PHONE_HINT,
   PLATE_HINT,
@@ -32,7 +34,8 @@ export default function PartsGate() {
   const [name, setName] = useState("");
   const [plate, setPlate] = useState("");
   const [phone, setPhone] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; plate?: string; phone?: string }>({});
+  const [email, setEmail] = useState("");
+  const [errors, setErrors] = useState<{ name?: string; plate?: string; phone?: string; email?: string }>({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -56,6 +59,7 @@ export default function PartsGate() {
     if (name.trim().length < 3) next.name = "Enter the name the vehicle is registered to.";
     if (!normalizeJmPlate(plate)) next.plate = PLATE_HINT;
     if (!normalizeJmPhone(phone)) next.phone = PHONE_HINT;
+    if (!isEmail(email)) next.email = EMAIL_HINT;
     setErrors(next);
     setServerError("");
     if (Object.keys(next).length) {
@@ -64,7 +68,7 @@ export default function PartsGate() {
     }
     setSubmitting(true);
     try {
-      const session = await joinParts({ name: name.trim(), plate, phone });
+      const session = await joinParts({ name: name.trim(), plate, phone, email: email.trim() });
       storeSession(session);
       // A returning owner picks up their pledge where they left it (unless they have a newer draft).
       if (session.pledge?.length && Object.keys(loadCart()).length === 0) storeCart(cartFromPledge(session.pledge));
@@ -167,6 +171,19 @@ export default function PartsGate() {
                 />
               </Field>
 
+              <Field id="gate-email" label="Email" error={errors.email} hint="Your receipt and invoice are sent here.">
+                <Input
+                  id="gate-email"
+                  type="email"
+                  inputMode="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  className="h-12 text-base"
+                />
+              </Field>
+
               {serverError && <ErrorNote>{serverError}</ErrorNote>}
 
               <Button
@@ -178,7 +195,7 @@ export default function PartsGate() {
               </Button>
               <p className="flex items-start gap-2 text-xs text-rogue-slate">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-rogue-red" />
-                Your plate and number are only seen by the Rogue team — never on the public demand sheet.{" "}
+                Your plate, number and email are only seen by the Rogue team — never on the public demand sheet.{" "}
                 <Link to="/privacy" className="underline hover:text-rogue-red">Privacy</Link>
               </p>
             </form>
