@@ -16,9 +16,11 @@ interface Props {
   clientSecret: string;
   amount: number;
   onPaid: () => void;
+  /** The card was refused (bank, or our fraud rules). Not called for typos in the form. */
+  onFailed?: () => void;
 }
 
-function InnerForm({ amount, onPaid }: Omit<Props, "clientSecret">) {
+function InnerForm({ amount, onPaid, onFailed }: Omit<Props, "clientSecret">) {
   const stripe = useStripe();
   const elements = useElements();
   const [submitting, setSubmitting] = useState(false);
@@ -36,6 +38,7 @@ function InnerForm({ amount, onPaid }: Omit<Props, "clientSecret">) {
     });
     if (stripeError) {
       setError(stripeError.message ?? "Payment failed — please try again.");
+      if (stripeError.type === "card_error" || stripeError.decline_code) onFailed?.();
       setSubmitting(false);
       return;
     }
@@ -83,7 +86,7 @@ function InnerForm({ amount, onPaid }: Omit<Props, "clientSecret">) {
   );
 }
 
-export default function PartsStripeForm({ clientSecret, amount, onPaid }: Props) {
+export default function PartsStripeForm({ clientSecret, amount, onPaid, onFailed }: Props) {
   if (!stripePromise) {
     return <p className="text-sm text-red-700">Card payment isn't loading right now. Please refresh, or WhatsApp us on 876-324-0632.</p>;
   }
@@ -95,7 +98,7 @@ export default function PartsStripeForm({ clientSecret, amount, onPaid }: Props)
         appearance: { variables: { colorPrimary: "#dc2626", fontFamily: "Roboto, system-ui, sans-serif", borderRadius: "8px" } },
       }}
     >
-      <InnerForm amount={amount} onPaid={onPaid} />
+      <InnerForm amount={amount} onPaid={onPaid} onFailed={onFailed} />
     </Elements>
   );
 }

@@ -5,10 +5,11 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, CheckCircle2, CreditCard, FileText, Loader2, Lock, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { PartsShell, useCatalog, usePartsState, PartImage, QtyStepper, Loading, ErrorNote } from "@/components/parts/PartsShell";
 import ContainerBanner from "@/components/parts/ContainerBanner";
 import {
@@ -18,6 +19,8 @@ import {
   getPartsSession,
   PartsApiError,
   savePledge,
+  isEmail,
+  EMAIL_HINT,
   storeCart,
   storeSession,
   withdrawPledge,
@@ -30,6 +33,8 @@ export default function PartsOrder() {
   const { session, cart, setQty, currency } = usePartsState();
   const [busy, setBusy] = useState<"" | "pledge" | "withdraw">("");
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [email, setEmail] = useState("");
+  const navigate = useNavigate();
 
   // Refresh the session so a pledge made on another device (or an invoice paid) shows here.
   useEffect(() => {
@@ -80,13 +85,23 @@ export default function PartsOrder() {
     queryClient.invalidateQueries({ queryKey: ["parts-catalog"] });
   };
 
+  const needsEmail = !!session && !session.email;
+
+  // Pay-first: saving the list only cuts the invoice. Nothing is ordered until the
+  // parts are paid, so go straight to the payment.
   const pledge = async () => {
     if (!session) return;
+    if (needsEmail && !isEmail(email)) {
+      setMessage({ kind: "error", text: EMAIL_HINT });
+      document.getElementById("order-email")?.focus();
+      return;
+    }
     setBusy("pledge");
     setMessage(null);
     try {
-      const s = await savePledge(session.accessKey, known.map((l) => ({ slug: l.slug, qty: l.qty })));
-      done(s, hasPledge ? "Pledge updated — your invoice has been re-issued." : `Pledge recorded — you're in ${container?.name}. Pay by card to lock in your place.`);
+      const s = await savePledge(session.accessKey, known.map((l) => ({ slug: l.slug, qty: l.qty })), needsEmail ? email.trim() : undefined);
+      done(s, "Almost done: pay for your parts to place the order.");
+      if (s.invoice) navigate(`/parts/invoice/${s.invoice.number}?k=${s.invoice.token}#pay`);
     } catch (err) {
       setMessage({ kind: "error", text: err instanceof Error ? err.message : "Could not save your pledge." });
     } finally {
@@ -95,13 +110,13 @@ export default function PartsOrder() {
   };
 
   const withdraw = async () => {
-    if (!session || !window.confirm("Withdraw your pledge? Your place in the container and your invoice are removed.")) return;
+    if (!session || !window.confirm("Cancel this order? Your invoice is removed.")) return;
     setBusy("withdraw");
     setMessage(null);
     try {
       const s = await withdrawPledge(session.accessKey);
       storeSession(s);
-      setMessage({ kind: "ok", text: "Pledge withdrawn. Your list is still saved on this device." });
+      setMessage({ kind: "ok", text: "Order cancelled. Your list is still saved on this device." });
       queryClient.invalidateQueries({ queryKey: ["parts-catalog"] });
     } catch (err) {
       setMessage({ kind: "error", text: err instanceof Error ? err.message : "Could not withdraw your pledge." });
@@ -187,6 +202,25 @@ export default function PartsOrder() {
                     separately when the container lands and is measured.
                   </p>
 
+                  {needsEmail && !locked && (
+                    <div className="mt-5">
+                      <label htmlFor="order-email" className="block text-sm font-semibold text-rogue-charcoal mb-1">
+                        Your email
+                      </label>
+                      <Input
+                        id="order-email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="h-12 text-base"
+                      />
+                      <p className="text-xs text-rogue-slate mt-1">Your receipt and invoice are sent here.</p>
+                    </div>
+                  )}
+
                   {!session ? (
                     <Link to="/parts" className="block mt-5">
                       <Button className="w-full bg-rogue-red hover:bg-rogue-red-dark text-white font-montserrat font-semibold py-6 rounded-full">
@@ -203,21 +237,23 @@ export default function PartsOrder() {
                         <Loader2 className="h-5 w-5 animate-spin" />
                       ) : !container?.acceptingPledges ? (
                         "Pledges aren't open yet"
-                      ) : unchanged ? (
+                      ) : locked ? (
                         <>
-                          <CheckCircle2 className="h-4 w-4 mr-2" /> Pledged
+                          <CheckCircle2 className="h-4 w-4 mr-2" /> Paid, order placed
                         </>
+                      ) : unchanged ? (
+                        "Not paid yet: use Pay now below"
                       ) : hasPledge ? (
-                        "Update my pledge"
+                        "Update and continue to payment"
                       ) : (
-                        "Pledge my order"
+                        "Continue to payment"
                       )}
                     </Button>
                   )}
 
                   {invoiceHref && !locked && unchanged && (
                     <Link to={`${invoiceHref}#pay`} className="mt-3 flex items-center justify-center gap-2 rounded-full bg-rogue-charcoal hover:bg-black text-white py-4 font-montserrat font-semibold">
-                      <CreditCard className="h-4 w-4" /> Pay now by card
+                      <CreditCard className="h-4 w-4" /> Pay now
                     </Link>
                   )}
                   {invoiceHref && (
@@ -240,12 +276,13 @@ export default function PartsOrder() {
                       className="mt-5 inline-flex items-center gap-1.5 text-xs text-rogue-slate hover:text-rogue-red"
                     >
                       {busy === "withdraw" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
-                      Withdraw my pledge
+                      Cancel this order
                     </button>
                   )}
                   {container?.acceptingPledges && (
                     <p className="text-xs text-rogue-slate mt-4">
-                      {container.name} closes {closesLabel(container)}. You can change your pledge until then, or until you pay for your parts.
+                      Your order is only placed once your parts are paid (card, or a bank transfer we've confirmed).
+                      Unpaid orders are cleared after 24 hours. {container.name} closes {closesLabel(container)}.
                     </p>
                   )}
                   {session && (

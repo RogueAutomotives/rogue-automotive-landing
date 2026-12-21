@@ -136,8 +136,13 @@ function PartsDocument({ inv, token, onPaid }: { inv: PartsInvoice; token: strin
           <h3 className="font-montserrat font-bold text-rogue-charcoal mb-2">How to pay</h3>
           <p className="text-rogue-slate">
             Pay securely online by debit or credit card (Visa or Mastercard). Your invoice is marked paid straight away
-            and your place in {inv.containerName} is locked in.
+            and your order in {inv.containerName} is placed.
           </p>
+          {!inv.parts.paid && (
+            <p className="text-xs font-semibold text-rogue-red mt-3">
+              Not paid yet: this order isn't placed until the parts are paid. Unpaid orders are cancelled.
+            </p>
+          )}
           <p className="text-xs text-rogue-slate mt-3">Questions? WhatsApp us on 876-324-0632 · Ref {inv.partsDocNumber}</p>
         </div>
         <dl className="text-sm min-w-[220px] space-y-1.5">
@@ -154,7 +159,7 @@ function PartsDocument({ inv, token, onPaid }: { inv: PartsInvoice; token: strin
         {!inv.parts.paid && t.goodsJmd > 0 && <CardPay inv={inv} token={token} document={1} amount={t.goodsJmd} onPaid={onPaid} autoStart={window.location.hash === "#pay"} />}
       </div>
       <p className="text-xs text-rogue-slate mt-6">
-        Prices are as quoted on the day you pledged. Once this invoice is paid the figures are locked and your pledge can't be changed online.
+        Prices are as quoted on the day you ordered. Once this invoice is paid the figures are locked and your order can't be changed online.
       </p>
     </Sheet>
   );
@@ -214,10 +219,29 @@ function FreightDocument({ inv, token, onPaid }: { inv: PartsInvoice; token: str
   );
 }
 
+/** Bank transfer details, only offered after the card gateway fails (Demar, 2026-12-21). */
+function BankTransferBox({ inv }: { inv: PartsInvoice }) {
+  if (!inv.payee?.account) return null;
+  return (
+    <div className="mt-4 rounded-lg border border-slate-200 p-3 text-sm">
+      <p className="font-semibold text-rogue-charcoal">Card not going through? Pay by bank transfer</p>
+      <dl className="mt-1 text-rogue-slate space-y-0.5">
+        {inv.payee.bank && <div><dt className="inline">Bank: </dt><dd className="inline text-rogue-charcoal">{inv.payee.bank}</dd></div>}
+        {inv.payee.accountName && <div><dt className="inline">Account name: </dt><dd className="inline text-rogue-charcoal">{inv.payee.accountName}</dd></div>}
+        <div><dt className="inline">Account #: </dt><dd className="inline text-rogue-charcoal select-all">{inv.payee.account}</dd></div>
+        <div><dt className="inline">Reference: </dt><dd className="inline text-rogue-charcoal select-all">{inv.partsDocNumber} {inv.plate}</dd></div>
+      </dl>
+      {inv.payee.instructions && <p className="text-xs mt-2 text-rogue-slate">{inv.payee.instructions}</p>}
+      <p className="text-xs mt-1 text-rogue-slate">Your order is placed once we see the transfer.</p>
+    </div>
+  );
+}
+
 function CardPay({ inv, token, document, amount, onPaid, autoStart = false }: { inv: PartsInvoice; token: string; document: 1 | 2; amount: number; onPaid: () => void; autoStart?: boolean }) {
   const [intent, setIntent] = useState<{ clientSecret: string; amount: number } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [failed, setFailed] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
   // Arriving from "Pay now" on the order page: open the card form and bring it into view.
@@ -237,6 +261,7 @@ function CardPay({ inv, token, document, amount, onPaid, autoStart = false }: { 
       setIntent({ clientSecret: r.clientSecret, amount: r.amount });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start the card payment.");
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -245,13 +270,14 @@ function CardPay({ inv, token, document, amount, onPaid, autoStart = false }: { 
   return (
     <div ref={box} id={document === 1 ? "pay" : "pay-freight"} className="print:hidden rounded-xl border border-slate-200 p-4">
       {intent ? (
-        <PartsStripeForm clientSecret={intent.clientSecret} amount={intent.amount} onPaid={onPaid} />
+        <PartsStripeForm clientSecret={intent.clientSecret} amount={intent.amount} onPaid={onPaid} onFailed={() => setFailed(true)} />
       ) : (
         <Button onClick={start} disabled={loading} className="bg-rogue-red hover:bg-rogue-red-dark text-white font-montserrat font-semibold rounded-full px-6">
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <><CreditCard className="h-4 w-4 mr-2" /> Pay {fmtJmd(amount)} by card</>}
         </Button>
       )}
       {error && <p className="text-sm text-red-700 mt-3" role="alert">{error}</p>}
+      {failed && document === 1 && <BankTransferBox inv={inv} />}
     </div>
   );
 }
