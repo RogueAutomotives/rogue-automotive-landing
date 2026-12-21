@@ -122,3 +122,17 @@ export const CONTACT = {
   address: "17 Westminster Rd, Kingston 10, Jamaica",
   instagram: "https://www.instagram.com/rogueautomotiveja_",
 };
+
+/**
+ * Local bank transfer details for rentals. Jamaican banks often block large
+ * online card charges to an overseas processor (Stripe), so a local JMD
+ * transfer is the fallback that always works. Staff record the transfer as an
+ * offline payment in the admin portal. Leave accountNumber empty to hide it.
+ */
+export const BANK_TRANSFER = {
+  bank: "Scotiabank",
+  branch: "Constant Spring (21725)",
+  accountType: "JMD Savings",
+  accountName: "Rogue Automotive Ja Ltd",
+  accountNumber: "000080390",
+};

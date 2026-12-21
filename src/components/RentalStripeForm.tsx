@@ -11,9 +11,10 @@ import {
   useElements,
   useStripe,
 } from "@stripe/react-stripe-js";
-import { Loader2, Lock } from "lucide-react";
+import { Loader2, Lock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/metaPixel";
+import { whatsappUrl } from "@/lib/links";
 import {
   confirmRentalPayment,
   formatJmd,
@@ -27,19 +28,53 @@ interface Props {
   clientSecret: string;
   amount: number;
   onResult: (result: ConfirmRentalPaymentResult) => void;
+  /** Called when the bank or our fraud rules refused the card (not a typo). */
+  onDeclined?: () => void;
 }
 
-function InnerForm({ amount, onResult }: Omit<Props, "clientSecret">) {
+/** Decline codes where the bank said no: retrying the same card won't help. */
+const BANK_REFUSED = new Set([
+  "do_not_honor", "generic_decline", "transaction_not_allowed", "service_not_allowed",
+  "card_not_supported", "restricted_card", "insufficient_funds", "card_velocity_exceeded",
+  "withdrawal_count_limit_exceeded", "lost_card", "stolen_card", "pickup_card",
+]);
+const BLOCKED_BY_US = new Set(["fraudulent", "merchant_blacklist"]);
+
+/**
+ * Stripe's own text ("Your card was declined.") leaves Jamaican customers stuck.
+ * Say what usually happened and what to do instead. Mirrors the API's
+ * PaymentFailure.Explain.
+ */
+export function declineMessage(code?: string, declineCode?: string): { text: string; refused: boolean } | null {
+  const key = (declineCode || code || "").toLowerCase();
+  if (BLOCKED_BY_US.has(key)) {
+    return {
+      refused: true,
+      text: "We couldn't complete this payment. Your card is most likely fine. Pay by bank transfer below, or message us on WhatsApp and we'll sort it out.",
+    };
+  }
+  if (BANK_REFUSED.has(key) || key === "card_declined") {
+    return {
+      refused: true,
+      text: "Your bank blocked this payment. Jamaican banks often block online charges to overseas payment processors. Call your bank to allow it and try again, pay by bank transfer below, or message us on WhatsApp.",
+    };
+  }
+  return null;
+}
+
+function InnerForm({ amount, onResult, onDeclined }: Omit<Props, "clientSecret">) {
   const stripe = useStripe();
   const elements = useElements();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [refused, setRefused] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!stripe || !elements) return;
     setSubmitting(true);
     setError("");
+    setRefused(false);
 
     const { error: stripeError, paymentIntent } = await stripe.confirmPayment({
       elements,
@@ -48,7 +83,12 @@ function InnerForm({ amount, onResult }: Omit<Props, "clientSecret">) {
     });
 
     if (stripeError) {
-      setError(stripeError.message ?? "Payment failed — please try again.");
+      const friendly = declineMessage(stripeError.code, stripeError.decline_code);
+      setError(friendly?.text ?? stripeError.message ?? "Payment failed — please try again.");
+      if (friendly?.refused) {
+        setRefused(true);
+        onDeclined?.();
+      }
       setSubmitting(false);
       return;
     }
@@ -84,6 +124,16 @@ function InnerForm({ amount, onResult }: Omit<Props, "clientSecret">) {
           {error}
         </p>
       )}
+      {refused && (
+        <a
+          href={whatsappUrl("Hi Rogue Automotive, my card was declined paying for my rental. Can I pay another way?")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center text-sm font-semibold text-rogue-red hover:underline"
+        >
+          <MessageCircle className="h-4 w-4 mr-1.5" /> Message us on WhatsApp
+        </a>
+      )}
       <Button
         type="submit"
         disabled={!stripe || submitting}
@@ -106,7 +156,7 @@ function InnerForm({ amount, onResult }: Omit<Props, "clientSecret">) {
   );
 }
 
-export default function RentalStripeForm({ clientSecret, amount, onResult }: Props) {
+export default function RentalStripeForm({ clientSecret, amount, onResult, onDeclined }: Props) {
   if (!stripePromise) {
     return (
       <p className="text-sm text-rogue-red">
@@ -128,7 +178,7 @@ export default function RentalStripeForm({ clientSecret, amount, onResult }: Pro
         },
       }}
     >
-      <InnerForm amount={amount} onResult={onResult} />
+      <InnerForm amount={amount} onResult={onResult} onDeclined={onDeclined} />
     </Elements>
   );
 }

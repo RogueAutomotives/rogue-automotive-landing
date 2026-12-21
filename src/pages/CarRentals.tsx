@@ -72,7 +72,7 @@ const CarRentals = () => {
             </h1>
             <p className="text-lg sm:text-xl text-white/85 mb-8 leading-relaxed max-w-xl">
               Daily rentals with insurance included — pick your car, choose your dates on its page,
-              and lock them in instantly with a 50% deposit.
+              and lock them in instantly with a 30% deposit.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Button
@@ -146,7 +146,7 @@ const CarRentals = () => {
 
             <p className="text-center text-sm text-rogue-slate mt-8">
               All rentals include insurance. Pick your dates on the car's page and lock them in with a
-              50% deposit — or pay everything up front. Weekly and long-term rates available on request.
+              30% deposit — or pay everything up front. Weekly and long-term rates available on request.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-6 text-sm text-rogue-slate">

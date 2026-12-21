@@ -217,5 +217,9 @@ export const setLicenceInPerson = (token: string) =>
 
 export const formatJmd = (n: number) => `J$${Math.round(n).toLocaleString()}`;
 
+/** Share of the rental subtotal that secures a booking. Must match the API's
+ *  RentalBookingHelpers.DEPOSIT_RATE (30% since 2026-12-21; was 50%). */
+export const RENTAL_DEPOSIT_RATE = 0.3;
+
 export const STRIPE_PUBLISHABLE_KEY: string =
   (import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY as string | undefined) ?? "";
