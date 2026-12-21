@@ -2,7 +2,7 @@
  * Personalized rental payment page — /car-rentals/pay/:token.
  *
  * Staff generate these links from the admin portal (e.g. for Instagram-chat
- * customers); online checkout also lands here. The customer picks 50% deposit
+ * customers); online checkout also lands here. The customer picks the 30% deposit
  * or full payment (incl. refundable security deposit), pays via Stripe
  * Elements, and their dates lock automatically.
  */
@@ -24,6 +24,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import SubPageNav from "@/components/SubPageNav";
 import Footer from "@/components/Footer";
 import RentalStripeForm from "@/components/RentalStripeForm";
+import RentalBankTransfer from "@/components/RentalBankTransfer";
 import { whatsappUrl } from "@/lib/links";
 import { findAnyRental } from "@/lib/rentalFleet";
 import {
@@ -64,6 +65,7 @@ const RentalPay = () => {
   const [intent, setIntent] = useState<{ clientSecret: string; amount: number } | null>(null);
   const [creatingIntent, setCreatingIntent] = useState(false);
   const [intentError, setIntentError] = useState("");
+  const [cardDeclined, setCardDeclined] = useState(false);
   const [outcome, setOutcome] = useState<ConfirmRentalPaymentResult | null>(null);
   const [cancelOutcome, setCancelOutcome] = useState<RequestCancellationResult | null>(null);
   const [cancelling, setCancelling] = useState(false);
@@ -278,7 +280,7 @@ const RentalPay = () => {
             </p>
 
             <div className="space-y-3 mb-5">
-              {/* The deposit leads. A 50% deposit secures the booking exactly as a
+              {/* The deposit leads. A 30% deposit secures the booking exactly as a
                   full payment does — IsSecured only asks that SOME money arrived —
                   so the customer gives up nothing by taking the smaller charge,
                   and a smaller charge is far more likely to actually go through.
@@ -288,7 +290,7 @@ const RentalPay = () => {
                 <OptionButton
                   active={option === "Deposit50"}
                   badge="Most popular"
-                  title={`Pay 50% deposit — ${formatJmd(page.pricing.depositDue)}`}
+                  title={`Pay deposit — ${formatJmd(page.pricing.depositDue)}`}
                   subtitle={
                     page.pricing.securityDeposit > 0
                       ? `Locks your dates straight away. The remainder and the refundable ${formatJmd(page.pricing.securityDeposit)} security deposit are settled with us at pickup.`
@@ -333,7 +335,20 @@ const RentalPay = () => {
                 clientSecret={intent.clientSecret}
                 amount={intent.amount}
                 onResult={setOutcome}
+                onDeclined={() => setCardDeclined(true)}
               />
+            )}
+
+            {/* Bank transfer is only offered once the card gateway has failed
+                (declined card, or the payment couldn't start). Demar, 2026-12-21. */}
+            {(cardDeclined || !!intentError) && (
+            <RentalBankTransfer
+              defaultOpen
+              carName={page.carName}
+              firstName={page.customerFirstName}
+              startDate={page.startDate}
+              amount={canPayDeposit ? page.pricing.depositDue : page.balanceWithSecurity}
+            />
             )}
 
             <p className="text-xs text-rogue-slate mt-4">

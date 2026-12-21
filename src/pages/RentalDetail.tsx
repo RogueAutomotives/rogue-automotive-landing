@@ -155,7 +155,7 @@ const RentalDetail = () => {
                 </a>
               </div>
               <p className="text-xs text-rogue-slate mt-3">
-                Lock in your dates below with a 50% deposit — or pay everything up front. Weekly and
+                Lock in your dates below with a 30% deposit — or pay everything up front. Weekly and
                 long-term rates available on WhatsApp.
               </p>
             </div>

@@ -1,6 +1,6 @@
 /**
  * "Book & pay online" panel for a rental PDP. Availability calendar (blocked
- * dates from the API), live price summary (50% deposit vs full incl. security),
+ * dates from the API), live price summary (30% deposit vs full incl. security),
  * guest details form → creates the booking and funnels into the tokenized
  * payment page (/car-rentals/pay/:token) — the single payment surface shared
  * with staff-generated links.
@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   createRentalBooking,
+  RENTAL_DEPOSIT_RATE,
   formatJmd,
   getRentalAvailability,
   getRentalCars,
@@ -145,7 +146,7 @@ export default function RentalBookingPanel({ slug }: Props) {
           Pick your dates & lock them in
         </h2>
         <p className="text-sm text-rogue-slate mb-5">
-          Pay a 50% deposit (or everything up front) and your dates are secured instantly.
+          Pay a 30% deposit (or everything up front) and your dates are secured instantly.
           Greyed-out dates are already booked.
         </p>
 
@@ -188,8 +189,8 @@ export default function RentalBookingPanel({ slug }: Props) {
                     <span className="font-semibold text-rogue-charcoal">{formatJmd(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-rogue-slate">
-                    <span>Lock in with 50% deposit</span>
-                    <span className="font-semibold text-rogue-charcoal">{formatJmd(subtotal * 0.5)}</span>
+                    <span>Lock in with 30% deposit</span>
+                    <span className="font-semibold text-rogue-charcoal">{formatJmd(Math.round(subtotal * RENTAL_DEPOSIT_RATE * 100) / 100)}</span>
                   </div>
                   <div className="flex justify-between text-rogue-slate">
                     <span className="flex items-center gap-1">
