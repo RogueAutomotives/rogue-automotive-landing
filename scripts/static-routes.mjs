@@ -14,6 +14,7 @@ const AD_ROUTES = [
   "parts/list",
   "car-rentals",
   "car-rentals/honda-accord",
+  "gift-cards",
   // Legal pages: Meta checks the privacy and data-deletion URLs for the messaging app.
   "privacy",
   "terms",
