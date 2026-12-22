@@ -10,6 +10,8 @@ import CarSales from "./pages/CarSales";
 import CarRentals from "./pages/CarRentals";
 import RentalDetail from "./pages/RentalDetail";
 import RentalPay from "./pages/RentalPay";
+import GiftCards from "./pages/GiftCards";
+import GiftCardView from "./pages/GiftCardView";
 import RentalContractSign from "./pages/RentalContractSign";
 import PartsGate from "./pages/parts/PartsGate";
 import PartsList from "./pages/parts/PartsList";
@@ -56,6 +58,8 @@ const App = () => (
             <Route path="/offers/ceramic-coating" element={<CeramicCoatingOffer />} />
             <Route path="/offers/coating-combo" element={<CoatingComboOffer />} />
             <Route path="/offers/december-coating" element={<DecemberCoatingOffer />} />
+            <Route path="/gift-cards" element={<GiftCards />} />
+            <Route path="/gift-cards/card/:token" element={<GiftCardView />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
