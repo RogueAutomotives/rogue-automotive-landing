@@ -51,8 +51,8 @@ const INCLUDED = [
 const TITLE = "December coating special: one price, any size | Rogue Automotive";
 const DESCRIPTION =
   "Gyeon ceramic coating at Rogue Automotive, Kingston. December only: 1-year J$60,000 and 3-year J$100,000 for any car, SUV, pickup or van.";
-const PAGE_URL = "https://rogueautomotiveja.com/offers/december-coating";
-const OG_IMAGE = "https://rogueautomotiveja.com/offer-media/coating-hero.jpg";
+const PAGE_URL = "https://www.rogueautomotiveja.com/offers/december-coating/";
+const OG_IMAGE = "https://www.rogueautomotiveja.com/offer-media/coating-hero.jpg";
 
 const DecemberCoatingOffer = () => {
   useEffect(() => {

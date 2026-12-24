@@ -49,8 +49,8 @@ const OUTSIDE = [
 const TITLE = "The Coating Combo: inside and out for J$49,999 | Rogue Automotive";
 const DESCRIPTION =
   "Bronze Detail + 1-year ceramic coating in one visit at Rogue Automotive, Kingston. J$49,999 for cars, J$54,999 for SUVs. Until November 30.";
-const PAGE_URL = "https://rogueautomotiveja.com/offers/coating-combo";
-const OG_IMAGE = "https://rogueautomotiveja.com/offer-media/coating-hero.jpg";
+const PAGE_URL = "https://www.rogueautomotiveja.com/offers/coating-combo/";
+const OG_IMAGE = "https://www.rogueautomotiveja.com/offer-media/coating-hero.jpg";
 
 const CoatingComboOffer = () => {
   useEffect(() => {

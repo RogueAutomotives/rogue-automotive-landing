@@ -48,12 +48,12 @@ const CarRentals = () => {
   return (
     <>
       <Helmet>
-        <title>Car Rentals — Rogue Automotive Jamaica | Daily Rates</title>
+        <title>Car Rentals in Kingston, Jamaica | Rogue Automotive</title>
         <meta
           name="description"
           content="Rent a Honda Accord in Kingston, Jamaica. Daily rates, insurance included — pick your dates and book online with Rogue Automotive."
         />
-        <link rel="canonical" href="https://www.rogueautomotiveja.com/car-rentals" />
+        <link rel="canonical" href="https://www.rogueautomotiveja.com/car-rentals/" />
       </Helmet>
 
       <div className="min-h-screen bg-white font-roboto">

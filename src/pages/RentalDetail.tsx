@@ -38,7 +38,7 @@ const RentalDetail = () => {
           name="description"
           content={`Rent a ${car.name} in Kingston, Jamaica for ${formatJmd(car.pricePerDay)} (about US$${car.priceUsdPerDay}) per day, insurance included. ${car.blurb}`}
         />
-        <link rel="canonical" href={`https://www.rogueautomotiveja.com/car-rentals/${car.slug}`} />
+        <link rel="canonical" href={`https://www.rogueautomotiveja.com/car-rentals/${car.slug}/`} />
       </Helmet>
 
       <div className="min-h-screen bg-white font-roboto">

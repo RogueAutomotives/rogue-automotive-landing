@@ -9,7 +9,7 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 const REASONS = [
   {
     icon: <Star className="h-5 w-5" />,
-    title: "Rated 5.0 on Google",
+    title: "Rated 4.7 on Google",
     description: "Every review from a real customer at 17 Westminster Rd — read them before you book.",
   },
   {

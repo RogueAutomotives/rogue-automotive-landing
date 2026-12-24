@@ -5,8 +5,8 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
  * concrete, checkable numbers. Copy leads with detailing (the headline product).
  */
 const STATS = [
-  { value: "5.0 ★", label: "across 9 Google reviews" },
-  { value: "3", label: "business lines under one roof" },
+  { value: "4.7 ★", label: "Google rating, from real customers" },
+  { value: "Walk-in", label: "washes, no appointment needed" },
   { value: "4", label: "detail packages, Bronze → Platinum" },
   { value: "7 days", label: "open every week" },
 ];
@@ -29,8 +29,8 @@ const About = () => {
             Detailing is our craft
           </h2>
           <p className="text-base sm:text-lg text-rogue-slate leading-relaxed mb-10">
-            From an express wash to full paint correction and PPF, every car at 17 Westminster Rd
-            gets showroom treatment — while you relax in our customer lounge.
+            From a walk-in wash to a full paint correction and ceramic coating, every car at 17
+            Westminster Rd gets showroom treatment, while you wait in our air-conditioned lounge.
           </p>
         </div>
 

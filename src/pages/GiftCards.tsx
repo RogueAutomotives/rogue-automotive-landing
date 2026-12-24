@@ -90,7 +90,7 @@ const GiftCards = () => {
         <meta name="description" content={DESCRIPTION} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <link rel="canonical" href="https://rogueautomotiveja.com/gift-cards" />
+        <link rel="canonical" href="https://www.rogueautomotiveja.com/gift-cards/" />
       </Helmet>
       <div className="min-h-screen bg-rogue-light font-roboto">
         <SubPageNav />

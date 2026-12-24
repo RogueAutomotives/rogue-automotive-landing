@@ -6,7 +6,7 @@ const Terms = () => (
     subtitle="These Terms govern your access to and use of Rogue Automotive's website, booking application, and services. Please read them carefully."
     effectiveDate="2 November 2026"
     description="The Terms of Service governing use of Rogue Automotive's website, booking app and car-care services in Kingston, Jamaica."
-    canonical="https://www.rogueautomotiveja.com/terms"
+    canonical="https://www.rogueautomotiveja.com/terms/"
   >
     <h2>1. Agreement to these Terms</h2>
     <p>

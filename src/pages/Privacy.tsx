@@ -6,7 +6,7 @@ const Privacy = () => (
     subtitle="This Policy explains what personal data Rogue Automotive collects, how we use and protect it, and the rights you have under Jamaican data-protection law."
     effectiveDate="14 November 2026"
     description="How Rogue Automotive collects, uses, shares and protects personal data, and your rights under Jamaica's Data Protection Act, 2020."
-    canonical="https://www.rogueautomotiveja.com/privacy"
+    canonical="https://www.rogueautomotiveja.com/privacy/"
   >
     <h2>1. Introduction</h2>
     <p>
