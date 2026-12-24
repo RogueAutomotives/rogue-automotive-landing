@@ -121,6 +121,8 @@ export const CONTACT = {
   emailHref: "mailto:rogueautomotiveja@gmail.com",
   address: "17 Westminster Rd, Kingston 10, Jamaica",
   instagram: "https://www.instagram.com/rogueautomotiveja_",
+  /** Our Google Maps listing (reviews live here). */
+  googleMaps: "https://www.google.com/maps?cid=623581886311086268",
 };
 
 /**

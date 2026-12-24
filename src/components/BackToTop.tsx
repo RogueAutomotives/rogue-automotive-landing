@@ -27,7 +27,7 @@ const BackToTop = () => {
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 p-3 bg-rogue-maroon text-white rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-rogue-maroon/50 z-50 ${
+      className={`hidden md:block fixed bottom-8 right-8 p-3 bg-rogue-maroon text-white rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-rogue-maroon/50 z-50 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
       }`}
       aria-label="Back to top"

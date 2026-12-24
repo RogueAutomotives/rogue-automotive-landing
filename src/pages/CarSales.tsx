@@ -283,12 +283,12 @@ const CarSales = () => {
   return (
     <>
       <Helmet>
-        <title>Car Sales — Rogue Automotive Jamaica | Quality Used Vehicles</title>
+        <title>Used Cars for Sale in Kingston | Rogue Automotive</title>
         <meta
           name="description"
           content="Quality, inspected vehicles at fair prices from Rogue Automotive in Kingston, Jamaica. 2016 Land Rover Discovery Sport in stock — enquire online today."
         />
-        <link rel="canonical" href="https://www.rogueautomotiveja.com/car-sales" />
+        <link rel="canonical" href="https://www.rogueautomotiveja.com/car-sales/" />
       </Helmet>
 
       <div className="min-h-screen bg-white font-roboto">

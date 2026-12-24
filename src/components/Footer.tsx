@@ -1,7 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Footer = () => {
+  const { pathname } = useLocation();
+  // These sections live on the home page. Elsewhere the link goes home to them
+  // (ScrollToTop scrolls to the #hash once the page renders).
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    if (pathname !== "/") return;
     e.preventDefault();
     document.querySelector(`#${sectionId}`)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -14,11 +18,11 @@ const Footer = () => {
           <div className="animate-fade-in">
             <img 
               src="/lovable-uploads/RogueAutoWhiteLogo.png" 
-              alt="Rogue Automotive White Logo" 
+              alt="Rogue Automotive" 
               className="h-16 w-auto mb-4 transition-transform duration-300 hover:scale-110"
             />
             <p className="text-rogue-silver text-sm leading-relaxed">
-              Premium automotive services that keep your vehicle looking its best. Experience the Rogue Automotive difference today.
+              Car detailing, ceramic coating and walk-in washes at 17 Westminster Rd, Kingston. Dare To Defy.
             </p>
             <div className="flex space-x-4 mt-4">
               <a href="https://www.instagram.com/rogueautomotiveja_" target="_blank" rel="noopener noreferrer" className="text-rogue-silver hover:text-white transition-colors">
@@ -33,12 +37,13 @@ const Footer = () => {
           <div className="animate-fade-in animation-delay-200">
             <h4 className="font-montserrat font-bold text-lg mb-4 text-white">Quick Links</h4>
             <ul className="space-y-2 text-rogue-silver">
-              <li><a href="#services" onClick={(e) => scrollToSection(e, 'services')} className="hover:text-white transition-colors text-sm">Services</a></li>
-              <li><a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="hover:text-white transition-colors text-sm">About Us</a></li>
-              <li><a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="hover:text-white transition-colors text-sm">Contact Us</a></li>
+              <li><a href="/#services" onClick={(e) => scrollToSection(e, 'services')} className="hover:text-white transition-colors text-sm">Services</a></li>
+              <li><a href="/#about" onClick={(e) => scrollToSection(e, 'about')} className="hover:text-white transition-colors text-sm">About Us</a></li>
+              <li><a href="/#contact" onClick={(e) => scrollToSection(e, 'contact')} className="hover:text-white transition-colors text-sm">Contact Us</a></li>
               <li><Link to="/gift-cards" className="hover:text-white transition-colors text-sm">Gift Cards</Link></li>
               <li><Link to="/parts" className="hover:text-white transition-colors text-sm">Rogue Parts — Rely R8</Link></li>
-              <li><a href="#testimonials" onClick={(e) => scrollToSection(e, 'testimonials')} className="hover:text-white transition-colors text-sm">Reviews</a></li>
+              <li><Link to="/car-wash" className="hover:text-white transition-colors text-sm">Wash &amp; Detailing prices</Link></li>
+              <li><Link to="/car-rentals" className="hover:text-white transition-colors text-sm">Car Rentals</Link></li>
             </ul>
           </div>
           
@@ -93,7 +98,7 @@ const Footer = () => {
         <div className="border-t border-rogue-charcoal/30 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
             <p className="text-rogue-silver text-sm mb-4 md:mb-0">
-              &copy; 2025 Rogue Automotive Ja. All rights reserved.
+              &copy; {new Date().getFullYear()} Rogue Automotive Ja. All rights reserved.
             </p>
             <div className="flex space-x-6 text-rogue-silver text-sm">
               <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>

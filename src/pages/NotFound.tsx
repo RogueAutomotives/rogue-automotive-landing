@@ -18,7 +18,6 @@ const NotFound = () => {
         <title>Page Not Found - Rogue Automotive</title>
         <meta name="description" content="The page you're looking for doesn't exist. Return to Rogue Automotive's homepage for premium car wash, sales, and rental services in Kingston, Jamaica." />
         <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href="https://rogueautomotiveja.com/404" />
       </Helmet>
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
         <div className="text-center">

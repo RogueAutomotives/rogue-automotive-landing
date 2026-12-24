@@ -4,27 +4,28 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
-import CarWash from "./pages/CarWash";
-import CarSales from "./pages/CarSales";
-import CarRentals from "./pages/CarRentals";
-import RentalDetail from "./pages/RentalDetail";
-import RentalPay from "./pages/RentalPay";
-import GiftCards from "./pages/GiftCards";
-import GiftCardView from "./pages/GiftCardView";
-import RentalContractSign from "./pages/RentalContractSign";
-import PartsGate from "./pages/parts/PartsGate";
-import PartsList from "./pages/parts/PartsList";
-import PartDetail from "./pages/parts/PartDetail";
-import PartsOrder from "./pages/parts/PartsOrder";
-import PartsInvoicePage from "./pages/parts/PartsInvoicePage";
-import PartsSheet from "./pages/parts/PartsSheet";
-import CeramicSealantOffer from "./pages/offers/CeramicSealantOffer";
-import CeramicCoatingOffer from "./pages/offers/CeramicCoatingOffer";
-import CoatingComboOffer from "./pages/offers/CoatingComboOffer";
-import DecemberCoatingOffer from "./pages/offers/DecemberCoatingOffer";
-import Terms from "./pages/Terms";
-import Privacy from "./pages/Privacy";
+const CarWash = lazy(() => import("./pages/CarWash"));
+const CarSales = lazy(() => import("./pages/CarSales"));
+const CarRentals = lazy(() => import("./pages/CarRentals"));
+const RentalDetail = lazy(() => import("./pages/RentalDetail"));
+const RentalPay = lazy(() => import("./pages/RentalPay"));
+const GiftCards = lazy(() => import("./pages/GiftCards"));
+const GiftCardView = lazy(() => import("./pages/GiftCardView"));
+const RentalContractSign = lazy(() => import("./pages/RentalContractSign"));
+const PartsGate = lazy(() => import("./pages/parts/PartsGate"));
+const PartsList = lazy(() => import("./pages/parts/PartsList"));
+const PartDetail = lazy(() => import("./pages/parts/PartDetail"));
+const PartsOrder = lazy(() => import("./pages/parts/PartsOrder"));
+const PartsInvoicePage = lazy(() => import("./pages/parts/PartsInvoicePage"));
+const PartsSheet = lazy(() => import("./pages/parts/PartsSheet"));
+const CeramicSealantOffer = lazy(() => import("./pages/offers/CeramicSealantOffer"));
+const CeramicCoatingOffer = lazy(() => import("./pages/offers/CeramicCoatingOffer"));
+const CoatingComboOffer = lazy(() => import("./pages/offers/CoatingComboOffer"));
+const DecemberCoatingOffer = lazy(() => import("./pages/offers/DecemberCoatingOffer"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 import PixelPageViews from "./components/PixelPageViews";
@@ -40,6 +41,9 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <PixelPageViews />
+          {/* Every page but the home page loads on demand, so the home page
+              doesn't download Stripe, the parts shop or the rental forms. */}
+          <Suspense fallback={<div className="min-h-screen bg-rogue-dark" />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/car-wash" element={<CarWash />} />
@@ -65,6 +69,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </HelmetProvider>

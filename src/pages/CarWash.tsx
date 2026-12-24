@@ -10,6 +10,7 @@ import Testimonials from "@/components/Testimonials";
 import AppShowcase from "@/components/AppShowcase";
 import Lounge from "@/components/Lounge";
 import JoinCommunity from "@/components/JoinCommunity";
+import MobileActionBar from "@/components/MobileActionBar";
 import { bookingUrl, whatsappUrl } from "@/lib/links";
 import { trackEvent } from "@/lib/metaPixel";
 import { getDetailingPackages } from "@/lib/api";
@@ -408,12 +409,12 @@ const CarWash = () => {
   return (
   <>
     <Helmet>
-      <title>Wash &amp; Detailing — Rogue Automotive Jamaica | Book Online</title>
+      <title>Car Wash &amp; Detailing in Kingston | Rogue Automotive</title>
       <meta
         name="description"
-        content="Premium car wash, full detailing, paint correction and PPF in Kingston, Jamaica. Book your detail online in under a minute with Rogue Automotive."
+        content="Walk-in washes and detail packages from Bronze to Platinum, plus ceramic coating, paint correction and ambient lighting. See prices and book a detail online."
       />
-      <link rel="canonical" href="https://www.rogueautomotiveja.com/car-wash" />
+      <link rel="canonical" href="https://www.rogueautomotiveja.com/car-wash/" />
     </Helmet>
 
     <div className="min-h-screen bg-white font-roboto">
@@ -433,8 +434,8 @@ const CarWash = () => {
             Wash &amp; Detailing
           </h1>
           <p className="text-lg sm:text-xl text-white/85 mb-8 leading-relaxed max-w-xl">
-            From a quick express wash to full detailing, paint correction and PPF — booked online in under
-            a minute and done by people who treat your car like their own.
+            Washes are walk-in, no appointment needed. Details, ceramic coating and paint correction are
+            booked online in under a minute, with the price shown up front.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <a href={bookingUrl("/book-a-detail", { campaign: "car-wash", content: "hero" })} target="_blank" rel="noopener noreferrer">
@@ -478,6 +479,7 @@ const CarWash = () => {
       <JoinCommunity />
 
       <Footer />
+      <MobileActionBar campaign="car-wash" />
     </div>
   </>
   );

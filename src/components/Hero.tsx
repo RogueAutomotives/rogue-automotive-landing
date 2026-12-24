@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useScroll } from "@/hooks/use-scroll";
-import { bookingUrl } from "@/lib/links";
+import { bookingUrl, CONTACT } from "@/lib/links";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import PromoStrip from "@/components/PromoStrip";
@@ -19,14 +19,27 @@ const Hero = () => {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-rogue-dark">
       {/* Background image + cinematic slate overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2070&q=80')",
-        }}
+      {/* Real footage from our bay (not stock). The poster shows instantly; the
+          ~180 KB clip plays muted on loop. Reduced-motion users get the still. */}
+      <img
+        src="/offer-media/coating-hero.jpg"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+        fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-rogue-dark/95 via-rogue-charcoal/85 to-rogue-dark/95" />
+      <video
+        className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+        src="/offer-media/coating-hero.mp4"
+        poster="/offer-media/coating-hero.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden
+      />
+      {/* Dark enough for the text, light enough that the real car still reads. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-rogue-dark/75 via-rogue-dark/60 to-rogue-dark/90" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-rogue-dark to-transparent" />
 
       {/* Navigation */}
@@ -65,6 +78,9 @@ const Hero = () => {
                 </a>
                 <Link to="/parts" className={navLink}>
                   Parts
+                </Link>
+                <Link to="/gift-cards" className={navLink}>
+                  Gift cards
                 </Link>
                 <a href="#about" onClick={scrollTo("#about")} className={navLink}>
                   About
@@ -108,7 +124,7 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-4 sm:px-6 flex items-center min-h-[100svh]">
         <div className="max-w-3xl py-28">
           <PromoStrip />
-          <p className="text-rogue-red font-montserrat font-semibold tracking-[0.2em] text-xs sm:text-sm uppercase mb-5 animate-fade-in">
+          <p className="text-red-400 font-montserrat font-semibold tracking-[0.2em] text-xs sm:text-sm uppercase mb-5 animate-fade-in">
             Rogue Automotive · Kingston, Jamaica
           </p>
           {/* The real brand slogan — not a marketing invention. */}
@@ -117,9 +133,9 @@ const Hero = () => {
           </h1>
 
           <p className="text-lg sm:text-xl text-rogue-silver/90 mb-8 max-w-xl leading-relaxed">
-            Kingston's home for <strong className="text-white font-semibold">premium detailing</strong> — plus
-            quality <strong className="text-white font-semibold">sales</strong> and flexible{" "}
-            <strong className="text-white font-semibold">rentals</strong>, all in one place.
+            <strong className="text-white font-semibold">Detailing and ceramic coating</strong> in Kingston,
+            priced up front and booked online. Walk-in washes, an air-conditioned lounge while you wait,
+            and car rentals.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
@@ -147,9 +163,10 @@ const Hero = () => {
 
           {/* Proof chips — real, checkable claims under the CTAs */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-rogue-silver/80">
-            <span>
-              <strong className="text-white font-montserrat">5.0 ★</strong> on Google (9 reviews)
-            </span>
+            {/* Rating checked on Google Maps 2026-12-24. Update when it moves. */}
+            <a href={CONTACT.googleMaps} target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-4 hover:underline">
+              <strong className="text-white font-montserrat">4.7 ★</strong> on Google reviews
+            </a>
             <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-rogue-slate" />
             <span>
               Open <strong className="text-white font-montserrat">7 days</strong> a week

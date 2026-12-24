@@ -79,8 +79,8 @@ const Contact = () => {
           </div>
 
           <div className="grid lg:grid-cols-3 gap-6 sm:gap-8">
-            {/* Form */}
-            <div className="lg:col-span-2">
+            {/* Form (below call/WhatsApp on phones: one tap beats a form) */}
+            <div className="lg:col-span-2 order-2 lg:order-1">
               <Card className="border-0 shadow-lg h-full">
                 <CardContent className="p-5 sm:p-7">
                   {status === "success" ? (
@@ -220,7 +220,7 @@ const Contact = () => {
             </div>
 
             {/* Info */}
-            <div className="space-y-5">
+            <div className="space-y-5 order-1 lg:order-2">
               <Card className="border-0 shadow-lg">
                 <CardContent className="p-5 sm:p-6 space-y-4">
                   <h3 className="text-lg font-montserrat font-bold text-rogue-charcoal">Visit or call us</h3>

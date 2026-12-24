@@ -23,15 +23,15 @@ const Services = () => {
               isHeaderVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            Three ways Rogue keeps you moving
+            Detailing first. Rentals and sales too.
           </h2>
           <p
             className={`text-base sm:text-lg text-rogue-slate transition-all duration-500 delay-200 ${
               isHeaderVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            Pick a business line to dive in. Detailing is bookable online, rentals take booking
-            requests, and our current vehicles for sale are ready to view.
+            Details and coatings are booked online, with prices shown up front. Washes are walk-in, no
+            appointment needed. Rentals and cars for sale are on their own pages.
           </p>
         </div>
 
@@ -53,9 +53,17 @@ const Services = () => {
                 } ${isGridVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                {/* Accent header band (interim visual until real photography) */}
-                <div className={`relative h-36 bg-gradient-to-br ${line.gradient} flex items-center justify-center`}>
-                  <Icon className="h-12 w-12 text-white/90" strokeWidth={1.5} />
+                {/* Real photo header; the gradient shows while it loads. */}
+                <div className={`relative h-44 sm:h-48 overflow-hidden bg-gradient-to-br ${line.gradient}`}>
+                  <img
+                    src={line.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                  <Icon className="absolute bottom-3 left-4 h-7 w-7 text-white drop-shadow" strokeWidth={1.75} />
                   <span
                     className={`absolute top-3 right-3 text-[11px] font-montserrat font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full ${
                       isFeatured
@@ -84,7 +92,7 @@ const Services = () => {
                   </ul>
 
                   <span className="mt-auto inline-flex items-center font-montserrat font-semibold text-rogue-charcoal group-hover:text-rogue-red transition-colors">
-                    {isLive ? "Explore & book" : "Learn more"}
+                    {isLive ? line.cta : "Learn more"}
                     <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>

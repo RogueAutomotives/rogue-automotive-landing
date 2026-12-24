@@ -12,7 +12,7 @@ const AMENITIES = [
 ];
 
 // Drop real lounge photos into public/lovable-uploads/ with these names and they
-// appear automatically. Until then, each tile shows an on-brand placeholder.
+// appear automatically. Until then, missing tiles are left out.
 const LOUNGE_PHOTOS = [
   { src: "/lovable-uploads/lounge-1.jpg", alt: "The Rogue lounge seating area" },
   { src: "/lovable-uploads/lounge-2.jpg", alt: "Refreshments at the Rogue lounge" },
@@ -23,17 +23,8 @@ const LOUNGE_PHOTOS = [
 function LoungePhoto({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
-    return (
-      <div
-        className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-rogue-charcoal to-rogue-dark flex items-center justify-center"
-        role="img"
-        aria-label={alt}
-      >
-        <Armchair className="h-10 w-10 text-white/25" />
-      </div>
-    );
-  }
+  // No photo yet: show nothing. Empty icon tiles read as an unfinished site.
+  if (failed) return null;
 
   return (
     <img
@@ -100,7 +91,7 @@ const Lounge = () => {
             rel="noopener noreferrer"
           >
             <Button className="bg-rogue-charcoal hover:bg-rogue-dark text-white font-montserrat font-semibold rounded-full px-7 py-6 group">
-              Book a visit to the lounge
+              Book a detail
               <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
           </a>
