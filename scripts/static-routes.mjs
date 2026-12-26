@@ -48,6 +48,14 @@ const ROUTES = [
     priority: "0.9",
   },
   {
+    path: "offers/showroom-package",
+    title: "Paint Correction + Ceramic Coating in Kingston | Rogue Automotive",
+    description:
+      "The Showroom Package: two-step paint correction plus a Gyeon ceramic coating. Photo report, warranty card, free 90-day wash, and a 12-month beading guarantee.",
+    image: COATING,
+    priority: "0.9",
+  },
+  {
     path: "gift-cards",
     title: "Car Detailing Gift Cards | Rogue Automotive Kingston",
     description:
