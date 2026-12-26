@@ -22,6 +22,7 @@ const PartsInvoicePage = lazy(() => import("./pages/parts/PartsInvoicePage"));
 const PartsSheet = lazy(() => import("./pages/parts/PartsSheet"));
 const CeramicSealantOffer = lazy(() => import("./pages/offers/CeramicSealantOffer"));
 const CeramicCoatingOffer = lazy(() => import("./pages/offers/CeramicCoatingOffer"));
+const ShowroomPackageOffer = lazy(() => import("./pages/offers/ShowroomPackageOffer"));
 const CoatingComboOffer = lazy(() => import("./pages/offers/CoatingComboOffer"));
 const DecemberCoatingOffer = lazy(() => import("./pages/offers/DecemberCoatingOffer"));
 const Terms = lazy(() => import("./pages/Terms"));
@@ -60,6 +61,7 @@ const App = () => (
             <Route path="/parts/:slug" element={<PartDetail />} />
             <Route path="/offers/ceramic-sealant" element={<CeramicSealantOffer />} />
             <Route path="/offers/ceramic-coating" element={<CeramicCoatingOffer />} />
+            <Route path="/offers/showroom-package" element={<ShowroomPackageOffer />} />
             <Route path="/offers/coating-combo" element={<CoatingComboOffer />} />
             <Route path="/offers/december-coating" element={<DecemberCoatingOffer />} />
             <Route path="/gift-cards" element={<GiftCards />} />
